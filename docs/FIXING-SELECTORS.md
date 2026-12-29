@@ -49,3 +49,10 @@ YouTube renames and moves things without notice. When it does, a rule in [`exten
 ## Where to look for clues
 
 Filter list authors hit the same changes, often sooner. [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts) helped with the Shorts rules here.
+
+## Release
+
+1. In the changelog, move everything under **Unreleased** to a `## [X.Y.Z] - date` heading. Set the same version in `extension/manifest.json`.
+2. Run `npm test`, merge, then tag `vX.Y.Z`.
+3. Zip the extension: `git archive --format=zip --prefix=yt-toggle/ -o yt-toggle-X.Y.Z.zip vX.Y.Z:extension`
+4. Publish a GitHub release with that zip and the full changelog section as its text. [`notify-changelog.yml`](../.github/workflows/notify-changelog.yml) then announces it on the website.
