@@ -1,0 +1,27 @@
+name: Something is showing again
+description: A switch is on, but YouTube still shows it
+labels: [bug]
+body:
+  - type: dropdown
+    id: switch
+    attributes:
+      label: Which switch?
+      options: [Playables, Shorts, Ads and promos, Recommendations, Comments, Live chat]
+    validations: { required: true }
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where on YouTube?
+      options: [Home, Subscriptions, Search, Watching a video, Sidebar, Somewhere else]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Browser and YT Toggle version
+      description: The version is at the bottom right of the popup.
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: Screenshot or HTML
+      description: Right-click the thing, choose Inspect, then right-click the highlighted line and choose Copy > Copy outerHTML. Remove anything personal first, this is public.

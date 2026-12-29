@@ -1,0 +1,53 @@
+/* YouTube changes its markup often. When something reappears, this is the file
+   to fix: see docs/FIXING-SELECTORS.md.
+
+   Rules start with html[data-yt-toggle~="<id>"], where <id> comes from features.js.
+   Prefer links (href) over visible text: links are the same in every language. */
+
+/* ---------- Playables ---------- */
+/* Home only, so youtube.com/playables still works when opened on purpose. */
+html[data-yt-toggle~="playables"] ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(a[href*="/playables"]),
+html[data-yt-toggle~="playables"] ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href*="/playables"]),
+html[data-yt-toggle~="playables"] ytd-guide-entry-renderer:has(a[href*="/playables"]),
+html[data-yt-toggle~="playables"] ytd-mini-guide-entry-renderer:has(a[href*="/playables"]),
+
+/* ---------- Shorts ---------- */
+/* Home and subscriptions. History and channel Shorts tabs are left alone. */
+html[data-yt-toggle~="shorts"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-yt-toggle~="shorts"] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+/* Search */
+html[data-yt-toggle~="shorts"] ytd-search ytd-reel-shelf-renderer,
+html[data-yt-toggle~="shorts"] ytd-search grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-yt-toggle~="shorts"] ytd-search ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
+/* Beside a video */
+html[data-yt-toggle~="shorts"] ytd-watch-flexy ytd-reel-shelf-renderer,
+/* Sidebar. The Shorts entry does not always carry a link, hence the title fallback. */
+html[data-yt-toggle~="shorts"] ytd-guide-entry-renderer:has(a:is([href^="/shorts"], [title="Shorts"])),
+html[data-yt-toggle~="shorts"] ytd-mini-guide-entry-renderer:has(a:is([href^="/shorts"], [title="Shorts"])),
+
+/* ---------- Ads and promos ---------- */
+/* Page furniture only. Ads inside the video are out of scope: see docs/HOW-IT-WORKS.md. */
+html[data-yt-toggle~="promos"] ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+html[data-yt-toggle~="promos"] ytd-rich-section-renderer:has(ytd-statement-banner-renderer, ytd-inline-survey-renderer, ytd-primetime-promo-renderer),
+html[data-yt-toggle~="promos"] ytd-ad-slot-renderer,
+html[data-yt-toggle~="promos"] ytd-banner-promo-renderer,
+html[data-yt-toggle~="promos"] yt-mealbar-promo-renderer,
+html[data-yt-toggle~="promos"] #masthead-ad,
+html[data-yt-toggle~="promos"] ytd-watch-flexy #player-ads,
+
+/* ---------- Recommendations ---------- */
+/* The column beside a video. Playlists and live chat sit outside #related and stay. */
+html[data-yt-toggle~="recommendations"] ytd-watch-flexy #related,
+/* Suggestions on top of the player when a video ends */
+html[data-yt-toggle~="recommendations"] #movie_player .html5-endscreen,
+html[data-yt-toggle~="recommendations"] #movie_player .ytp-ce-element,
+
+/* ---------- Comments ---------- */
+html[data-yt-toggle~="comments"] ytd-watch-flexy ytd-comments,
+html[data-yt-toggle~="comments"] ytd-watch-flexy ytd-comments-entry-point-header-renderer,
+
+/* ---------- Live chat ---------- */
+html[data-yt-toggle~="chat"] ytd-watch-flexy #chat-container,
+html[data-yt-toggle~="chat"] ytd-watch-flexy ytd-live-chat-frame {
+  display: none !important;
+}

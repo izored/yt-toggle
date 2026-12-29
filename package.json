@@ -1,0 +1,10 @@
+{
+  "name": "yt-toggle",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.js",
+    "assets": "node test/run.js --assets"
+  }
+}

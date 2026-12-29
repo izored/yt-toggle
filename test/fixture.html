@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- A stripped copy of YouTube's structure. data-hide names the feature that must
+     hide the element; "never" means nothing may hide it. When YouTube changes,
+     update the matching piece here first, watch the test fail, then fix hide.css. -->
+<title>Fixture</title>
+<ytd-guide-entry-renderer data-hide="playables" data-name="sidebar"><a href="/playables">x</a></ytd-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer data-hide="playables" data-name="mini sidebar"><a href="/playables">x</a></ytd-mini-guide-entry-renderer>
+<ytd-guide-entry-renderer data-hide="shorts" data-name="sidebar without link"><a title="Shorts">x</a></ytd-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer data-hide="shorts" data-name="mini sidebar"><a href="/shorts/">x</a></ytd-mini-guide-entry-renderer>
+<ytd-guide-entry-renderer data-hide="never" data-name="sidebar history"><a href="/feed/history" title="History">x</a></ytd-guide-entry-renderer>
+
+<ytd-browse page-subtype="home">
+  <ytd-rich-section-renderer data-hide="playables" data-name="home shelf"><a href="/playables">x</a></ytd-rich-section-renderer>
+  <ytd-rich-item-renderer data-hide="playables" data-name="home card"><a href="https://www.youtube.com/playables/abc">x</a></ytd-rich-item-renderer>
+  <ytd-rich-section-renderer data-hide="shorts" data-name="home shelf"><ytd-rich-shelf-renderer is-shorts><a href="/shorts/abc">x</a></ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+  <ytd-rich-item-renderer data-hide="shorts" data-name="home card"><a href="/shorts/abc">x</a></ytd-rich-item-renderer>
+  <ytd-rich-item-renderer data-hide="promos" data-name="home ad card"><ytd-ad-slot-renderer>x</ytd-ad-slot-renderer></ytd-rich-item-renderer>
+  <ytd-rich-section-renderer data-hide="promos" data-name="home banner"><ytd-statement-banner-renderer>x</ytd-statement-banner-renderer></ytd-rich-section-renderer>
+  <ytd-rich-section-renderer data-hide="promos" data-name="home survey"><ytd-inline-survey-renderer>x</ytd-inline-survey-renderer></ytd-rich-section-renderer>
+  <div id="masthead-ad" data-hide="promos" data-name="home masthead ad">x</div>
+  <ytd-rich-section-renderer data-hide="never" data-name="other home shelf"><a href="/watch?v=abc">x</a></ytd-rich-section-renderer>
+  <ytd-rich-item-renderer data-hide="never" data-name="home video"><a href="/watch?v=abc">x</a></ytd-rich-item-renderer>
+</ytd-browse>
+<ytd-browse page-subtype="subscriptions">
+  <ytd-rich-section-renderer data-hide="shorts" data-name="subscriptions shelf"><ytd-rich-shelf-renderer is-shorts>x</ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+</ytd-browse>
+<ytd-browse page-subtype="playables">
+  <ytd-rich-item-renderer data-hide="never" data-name="Playables page"><a href="/playables/abc">x</a></ytd-rich-item-renderer>
+</ytd-browse>
+<ytd-browse page-subtype="channels">
+  <ytd-rich-item-renderer data-hide="never" data-name="channel Shorts tab"><a href="/shorts/abc">x</a></ytd-rich-item-renderer>
+</ytd-browse>
+<ytd-browse page-subtype="history">
+  <ytd-reel-shelf-renderer data-hide="never" data-name="history Shorts"><a href="/shorts/abc">x</a></ytd-reel-shelf-renderer>
+</ytd-browse>
+
+<ytd-search>
+  <ytd-reel-shelf-renderer data-hide="shorts" data-name="search shelf, old markup">x</ytd-reel-shelf-renderer>
+  <grid-shelf-view-model data-hide="shorts" data-name="search shelf, new markup"><a href="/shorts/abc">x</a></grid-shelf-view-model>
+  <ytd-video-renderer data-hide="shorts" data-name="search result"><a id="thumbnail" href="/shorts/abc">x</a></ytd-video-renderer>
+  <ytd-ad-slot-renderer data-hide="promos" data-name="search ad">x</ytd-ad-slot-renderer>
+  <ytd-video-renderer data-hide="never" data-name="search video"><a id="thumbnail" href="/watch?v=abc">x</a></ytd-video-renderer>
+</ytd-search>
+
+<ytd-watch-flexy>
+  <div id="movie_player">
+    <video data-hide="never" data-name="the video"></video>
+    <div class="html5-endscreen" data-hide="recommendations" data-name="end screen grid">x</div>
+    <div class="ytp-ce-element" data-hide="recommendations" data-name="end screen card">x</div>
+  </div>
+  <div id="chat-container" data-hide="chat" data-name="chat column">x</div>
+  <ytd-live-chat-frame data-hide="chat" data-name="chat frame">x</ytd-live-chat-frame>
+  <ytd-playlist-panel-renderer data-hide="never" data-name="playlist">x</ytd-playlist-panel-renderer>
+  <div id="player-ads" data-hide="promos" data-name="ad beside video">x</div>
+  <div id="related" data-hide="recommendations" data-name="up next">x</div>
+  <ytd-reel-shelf-renderer data-hide="shorts" data-name="shelf beside video">x</ytd-reel-shelf-renderer>
+  <ytd-comments data-hide="comments" data-name="comments">x</ytd-comments>
+  <ytd-comments-entry-point-header-renderer data-hide="comments" data-name="comment teaser">x</ytd-comments-entry-point-header-renderer>
+</ytd-watch-flexy>
+<yt-mealbar-promo-renderer data-hide="promos" data-name="promo popup">x</yt-mealbar-promo-renderer>
