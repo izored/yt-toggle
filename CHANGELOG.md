@@ -20,4 +20,8 @@ Selector fixes go under **Fixed**, with what YouTube changed. That history is th
 - **Tests that load the real extension** into a throwaway Chrome, against a local stand-in for YouTube.
 - **Documentation** on how it works, how to repair it when YouTube changes, and Safari.
 
+### Fixed
+
+- **Empty space under the popup.** The hidden icon sheet still took up 150 pixels, because the `hidden` attribute has no effect on SVG. The popup now ends at its footer, and a test checks it.
+
 ---
