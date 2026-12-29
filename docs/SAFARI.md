@@ -7,7 +7,7 @@ Safari on macOS can load the same `extension` folder, with no conversion. **This
 Needs Safari 18.4 or later.
 
 1. In **Safari › Settings › Advanced**, turn on **Show features for web developers**.
-2. In **Safari › Settings › Developer**, click **Add Temporary Extension…** and choose the `extension` folder. Approve the unsigned extension prompt.
+2. In **Safari › Settings › Developer**, click **Add Temporary Extension…** and choose the `extension` folder (`yt-toggle` if you downloaded the release zip). Approve the unsigned extension prompt.
 3. Allow it on `www.youtube.com` when Safari asks, then reload YouTube.
 
 **The catch:** Safari removes temporary extensions after 24 hours or when you quit it.

@@ -32,9 +32,9 @@ Everything except Playables starts off. You decide what goes.
 
 ## Quick start
 
-1. **Get the files.** Click **Code › Download ZIP** on this page and extract it, or clone the repository. Put the folder somewhere permanent: the browser reads it from there every time.
+1. **Get the files.** Download `yt-toggle-<version>.zip` from the [latest release](https://github.com/izored/yt-toggle/releases/latest) and extract it, or clone the repository. Put the folder somewhere permanent: the browser reads it from there every time.
 2. **Open your browser's extensions page.** In Chrome that is `chrome://extensions`. Turn on **Developer mode**.
-3. **Click Load unpacked** and choose the `extension` folder inside.
+3. **Click Load unpacked** and choose the `yt-toggle` folder you extracted (in a clone, the `extension` folder inside it).
 4. **Reload YouTube**, then click the YT Toggle icon. Pin it from the puzzle-piece menu to keep it in view.
 
 **To update:** replace the files (or `git pull`), press the reload arrow on the extension's card, then reload YouTube.

@@ -97,6 +97,9 @@ async function main() {
   const popup = await openTab(`chrome-extension://${id}/popup.html`);
   await until("popup ready", () => popup.run("document.getElementById('status').textContent.trim() !== ''"));
 
+  // The browser sizes the popup window to the page, so leftovers below the footer show as a gap
+  check("popup ends at its footer", await popup.run("document.body.getBoundingClientRect().height - document.querySelector('main').getBoundingClientRect().height"), 0);
+
   const state = () => page.run("document.documentElement.getAttribute('data-yt-toggle')");
   // Every fixture element that should react carries data-hide="<feature id>".
   // Elements marked data-hide="never" must survive every combination.
